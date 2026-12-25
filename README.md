@@ -1,4 +1,5 @@
 # Recurrence and observability
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25635938.svg)](https://doi.org/10.5281/zenodo.25635938)
 
 **If you see the same thing twice, how do you know the whole world repeated?**
 
