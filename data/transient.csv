@@ -1,0 +1,7 @@
+L,defect,starts,transient_starts,longest_transient,longest_period,repeated_density_strictly_before_cycle
+3,False,9153,0,0,12,0
+3,True,9153,480,9,12,66
+4,False,94336,0,0,28,0
+4,True,94336,4064,20,28,415
+5,False,570625,0,0,20,0
+5,True,570625,6680,15,20,544

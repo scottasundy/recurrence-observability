@@ -1,0 +1,30 @@
+Physical cycles by length [(3, 1341), (6, 459), (9, 252), (12, 9)]
+Every update 9126 classes. Size -> count [(1, 9099), (2, 27)]
+Changes only 8964 classes. Size -> count [(1, 8793), (2, 162), (4, 9)]
+Physical length, event length, observed word period -> cycles [((3, 2, 2), 27), ((3, 3, 3), 1314), ((6, 4, 4), 63), ((6, 6, 6), 396), ((9, 9, 9), 252), ((12, 10, 10), 9)]
+One example (site densities in row order) ['400000000', '011100100', '011100100']
+Cycles invisible at site 0 232
+Cycles with repeated density before physical return 675
+Cycles with repeated density at distinct event starts 648
+Pulse-affected initial states 256 of 9153
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 0 0 0.0 0.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 1 256 0.5 0.5
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 2 256 0.570312 1.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 3 128 0.28125 1.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 4 200 0.398438 1.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 5 196 0.390625 0.75
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 6 136 0.296875 1.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 7 252 0.554688 0.75
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 8 256 0.507812 1.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 9 16 0.0625 1.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 10 256 0.515625 1.0
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 11 256 0.554688 0.75
+Updates, different density maps, mean and max displaced fraction conditional on pulse acting 12 112 0.21875 0.5
+Speed/c, moving ticks per 100 lab ticks 0 100.0
+Speed/c, moving ticks per 100 lab ticks 0.6 80.0
+Speed/c, moving ticks per 100 lab ticks 0.8 60.0
+Speed/c, moving ticks per 100 lab ticks 0.99 14.106736
+Event starts 8982 changes only? False ambiguous 36 class sizes [(1, 8946), (2, 18)]
+Event starts 8982 changes only? True ambiguous 36 class sizes [(1, 8946), (2, 18)]
+Distinct memory records for lengths 1..6 [495, 6804, 8928, 8964, 8964, 8964]
+Identical event-start partitions confirmed

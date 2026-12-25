@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore recurrence • Scott A. Sundy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#162e3d;font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(92%,880px);margin:auto}header{padding:42px 0 10px}
+h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:normal;margin:12px 0}
+h1{font-size:clamp(36px,7vw,67px);letter-spacing:-.035em;max-width:780px}
+h2{font-size:clamp(27px,5vw,39px)}p{max-width:70ch;margin:13px 0}
+section{border-top:1px solid #a8bab9;padding:30px 0;margin-top:22px}
+small,.tag{font-size:13px;font-weight:700;color:#12645a}.tag{text-transform:uppercase;letter-spacing:.13em}
+.panel{padding:clamp(14px,3vw,26px);background:white;border-radius:14px;margin-top:20px;box-shadow:0 3px 14px #182e3d0a}
+button,select{font:inherit;padding:10px 13px;max-width:100%;border-radius:8px;background:white;color:#143647;border:1px solid #90a8ac;cursor:pointer}
+button[aria-pressed=true]{background:#164e54;color:white}button:hover{border-color:#165755}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d9863c}
+label{display:block;font-weight:bold;margin:12px 0 5px}input{width:100%;accent-color:#12645a}
+.line{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip{display:grid;gap:2px;margin:9px 0 22px;font:600 clamp(11px,2vw,16px)/40px system-ui;color:white;text-align:center}
+.strip span{background:#126b60;border-radius:3px}.strip span[data-n="7"]{background:#a74523}.strip span[data-n="0"]{background:#42586e}
+.box{border-left:4px solid #c96c3b;padding:10px 14px;background:#fff5e8;margin-top:16px}
+.track{height:12px;background:#e1e9e8;margin:5px 0 16px;border-radius:5px;overflow:hidden}
+.track div{height:100%;background:#126b60}.track .warm{background:#bb572c}
+b,output{font-variant-numeric:tabular-nums}summary{cursor:pointer;color:#12645a;font-weight:bold;padding:12px 0}
+footer{padding:26px 0 55px;font-size:14px}select{width:100%}
+@media(max-width:520px){body{font-size:16px}.strip{gap:1px}button,select{padding:9px 7px}header{padding-top:22px}}
+</style>
+<header><div class="tag">Scott A. Sundy &nbsp; / &nbsp; Recurrence and observability</div>
+<h1>Did the whole system repeat?</h1>
+<p>Imagine three dials. Each points to a number from 0 to 7. All three follow the same rule, but your recorder can see only the first dial. What could you learn?</p></header>
+<main>
+<noscript>This offline experiment needs JavaScript. The repository also includes a plain-language guide in docs/start-here.md.</noscript>
+<section><div class="tag">01 &nbsp; / &nbsp; Try the recorder</div><h2>Two cycles, one pattern</h2>
+<p>Each row shows one full cycle of a different starting arrangement. The recorder writes a number only when it changes. Can you tell which cycle took longer?</p>
+<div class="panel">
+<div class="line"><button id="events" aria-pressed="true">Changes only</button><button id="raw" aria-pressed="false">Every update</button></div>
+<div id="timeline" aria-live="polite"></div>
+<div class="box" id="verdict"></div></div>
+<p>Switch between the two views. Each square represents one recorded value. The computer checks both the current and previous positions of all three dials to confirm a complete return.</p>
+</section>
+<section><div class="tag">02 &nbsp; / &nbsp; Test a particular case</div><h2>How many answers still fit?</h2>
+<p>Choose a case. The computer starts with all 229,376 possible moments when dial 0 has just changed. It crosses out every case that would give a different record. A single survivor means you know the full state.</p>
+<div class="panel">
+<label for="case">Starting state</label><select id="case"><option value="64">A · short cycle (64)</option><option value="5231">B · long cycle (5231)</option><option value="2041">C · hard prediction (2041)</option><option value="15835">D · hard prediction (15835)</option></select>
+<label for="sensor">What else can you record at each change?</label><select id="sensor"></select>
+<label for="memory">Readings retained, including now &nbsp; <output id="m"></output></label>
+<input type="range" min="1" max="88" value="8" id="memory">
+<div class="line"><button id="one">1 reading</button><button id="almost">87 readings</button><button id="full">88 readings</button></div>
+<div id="result" aria-live="polite" class="box"></div>
+<details><summary>See the surviving states</summary><div id="survivors"></div></details>
+</div>
+<p><b>Try this.</b> Select C, record nothing extra and compare 87 with 88 readings. Then try A at 88 and add the exact waiting time. Can you separate A from B? Is there still more than one possible state?</p>
+<details><summary>How the search works</summary><p>A state number is a label for six digits in base eight. The first three give yesterday’s dial positions and the last three give today’s. Here a “day” is one model update. The rule lets us run backward to check past readings. We then run forward to the next visible change and check the full return time of each remaining possibility. This search runs on your device.</p></details>
+</section>
+<section><div class="tag">03 &nbsp; / &nbsp; Compare all cases</div><h2>What does the instrument tell you?</h2>
+<p>These results cover every allowed starting event with equal weight. Each instrument gets enough readings that keeping more can never separate another pair. A percentage tells you how often the answer is unique.</p>
+<div class="panel"><label for="compare">Extra information recorded alongside dial 0</label><select id="compare"></select><div id="summary" aria-live="polite"></div></div>
+<p>Compare “Do the neighbors occupy different halves?” with “Is dial 1 in the upper half?” Each answer costs one yes-or-no bit per change. The first helps more with cycle length. The second helps much more with identifying the state. The upper half means positions 4 through 7.</p>
+</section>
+<section><div class="tag">04 &nbsp; / &nbsp; Learn from the past</div><h2>Predicting versus knowing</h2>
+<p>Now use just dial 0. Move the slider to give the recorder a longer history. Watch how often it can predict the next changed number and how often it knows the complete state.</p>
+<div class="panel"><label for="length">Readings retained &nbsp; <output id="len"></output></label><input type="range" id="length" min="1" max="88" value="8"><div id="curve" aria-live="polite"></div></div>
+<p>At 88 readings, every next number is predictable. Only about 1 in 87 event states can be identified uniquely. Hidden differences can survive even perfect prediction.</p>
+</section>
+<section><div class="tag">05 &nbsp; / &nbsp; The limit</div><h2>Does this mean the universe repeats?</h2>
+<p>No conclusion about that follows. This model has a finite set of states and a rule that can run backward. That guarantees cycles here. We have no demonstration that the universe satisfies those conditions.</p>
+<p>A person inside this model could count changes without seeing the computer’s update counter. The order of updates still exists in the rule. Counting changes does not explain consciousness or prove that physical time is an illusion.</p></section>
+</main>
+<footer>Offline companion • Version 1.1.0 • AI-assisted computational research draft<br>Source data in the repository under data/ — witness-traces.csv, protocols.csv and records.csv. The live search uses the update rule in src/independent.py. See docs/start-here.md for the full story and docs/recurrence-evidence.md for sources.</footer>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const num=n=>Number(n).toLocaleString("en-US");
+const names={site0:"Nothing extra",site0_plus_flag:"Did the last gap exceed one update?",site0_plus_gap:"Exact waiting time since the last change",high_xor:"Do the neighbors occupy different halves?",left_high:"Is dial 1 in the upper half?",right_high:"Is dial 2 in the upper half?",left_zero:"Is dial 1 at zero?",left_parity:"Is dial 1 odd?",high_count:"How many neighbors are in the upper half?",sorted_neighbors:"Both neighbor values without their names",sites01:"Exact value of dial 1",sites012:"Exact values of dials 1 and 2"};
+function timeline(raw){
+ $("events").setAttribute("aria-pressed",String(!raw));$("raw").setAttribute("aria-pressed",String(raw));
+ $("timeline").innerHTML=data.traces.map((t,i)=>{
+ const a=raw?t:t.filter((v,j)=>!j||v!==t[j-1]);
+ return '<p><b>Cycle '+(i?'B':'A')+'</b> · '+a.length+(raw?' updates':' changes')+'</p><div class="strip" style="grid-template-columns:repeat('+(raw?26:4)+',1fr)">'+a.map(n=>'<span data-n="'+n+'">'+n+'</span>').join('')+'</div>';
+ }).join('');
+ $("verdict").textContent=raw?'A takes 6 updates. B takes 26. The extra updates were invisible when we kept only changes.':'The two recordings are identical. Switch to every update to uncover the missing information.';
+}
+$("events").onclick=()=>timeline(false);$("raw").onclick=()=>timeline(true);timeline(false);
+for(const id of ["sensor","compare"])for(const [k,v] of Object.entries(names))$(id).add(new Option(v,k));
+const N=512*512,prev=new Int32Array(N),next=new Int32Array(N),gap=new Int32Array(N),period=new Int32Array(N),entries=[];
+const center=s=>(s>>6)&7;
+// The law is second order. Subtract the previous triple digit by digit modulo eight.
+function advance(s){
+ const x=s&511,b=data.base[x],p=s>>9;
+ let v=x<<9;
+ for(let k=0;k<=6;k+=3)v|=(((b>>k)-(p>>k))&7)<<k;
+ return v;
+}
+for(let s=0;s<N;s++){
+ next[s]=advance(s);
+ if(center(s)!==(s>>15))entries.push(s);
+}
+for(let s=0;s<N;s++)if(!period[s]){
+ let t=s,n=0;
+ do{t=next[t];n++;if(n>N)throw Error("Cycle check failed");}while(t!==s);
+ do{period[t]=n;t=next[t];}while(t!==s);
+}
+for(const s of entries){
+ let t=next[s],g=1;
+ while(center(t)===center(s)){t=next[t];g++;}
+ prev[t]=s;gap[t]=g;next[s]=t;
+}
+function token(s,k){
+ const a=center(s),b=(s>>3)&7,c=s&7;
+ switch(k){
+ case "site0":return a;
+ case "site0_plus_flag":return 2*a+Number(gap[s]>1);
+ case "site0_plus_gap":return 512*a+gap[s];
+ case "sites01":return 8*a+b;
+ case "sites012":return s&511;
+ case "sorted_neighbors":return 64*a+8*Math.min(b,c)+Math.max(b,c);
+ case "high_count":return 3*a+(b>>2)+(c>>2);
+ case "high_xor":return 2*a+((b^c)>>2);
+ case "left_parity":return 2*a+(b&1);
+ case "left_high":return 2*a+(b>>2);
+ case "right_high":return 2*a+(c>>2);
+ case "left_zero":return 2*a+Number(b===0);
+ default:throw Error("Unknown sensor");
+ }
+}
+function search(s,k,m){
+ const history=[];
+ for(let i=0;i<m;i++){history.push(token(s,k));s=prev[s];}
+ return entries.filter(u=>{
+ for(const x of history){if(token(u,k)!==x)return false;u=prev[u];}
+ return true;
+ });
+}
+function refresh(){
+ const m=+$("memory").value,s=+$("case").value,k=$("sensor").value;
+ $("m").value=m;
+ const a=search(s,k,m),values=f=>[...new Set(a.map(f))].sort((x,y)=>x-y);
+ const p=values(x=>period[x]),n=values(x=>center(next[x]));
+ const other=({64:5231,5231:64,2041:15835,15835:2041})[s];
+ $("result").innerHTML='<b>'+num(a.length)+' possible state'+(a.length===1?'':'s')+'</b><br>Next changed value · '+n.join(', ')+'<br>Cycle length · '+(p.length>6?p.length+' possibilities':p.join(', ')+' updates')+'<br>State '+other+(a.includes(other)?' still fits.':' is ruled out.');
+ $("survivors").textContent=(a.length>20?'First 20 state IDs · ':'State IDs · ')+a.slice(0,20).join(', ');
+}
+for(const id of ["memory","case","sensor"])$(id).oninput=refresh;
+for(const [id,m] of [["one",1],["almost",87],["full",88]])$(id).onclick=()=>{$("memory").value=m;refresh();};
+function bar(label,n,warm=false){
+ const p=100*n/entries.length;
+ return '<div class="line"><b>'+label+'</b><span>'+num(n)+' · '+(p<100&&p>99.99?p.toFixed(4):p.toFixed(2))+'%</span></div><div class="track"><div class="'+(warm?'warm':'')+'" style="width:'+p+'%"></div></div>';
+}
+function compare(){
+ const r=data.protocols[$("compare").value];
+ $("summary").innerHTML='<p>Stable after '+r.memory+' readings</p>'+bar("Complete state",r.exact_state)+bar("Cycle length",r.exact_period,true)+bar("Previous waiting time",r.exact_gap);
+}
+function curve(){
+ const r=data.history[$("length").value-1];$("len").value=r.memory;
+ $("curve").innerHTML=bar("Predict the next change",r.next_symbol_known)+bar("Identify the full state",r.state_known,true)+'<small>'+num(r.starts-r.next_symbol_known)+' cases still have more than one possible next value.</small>';
+}
+$("compare").value="high_xor";$("compare").oninput=compare;$("length").oninput=curve;
+refresh();compare();curve();
+</script></html>

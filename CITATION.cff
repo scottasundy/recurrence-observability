@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the version and commit used. This is an AI-assisted computational working paper and software archive."
+type: software
+title: "Recurrence and Observability: What Can an Observer Establish?"
+version: "1.1.0"
+authors:
+  - family-names: Sundy
+    given-names: Scott A.
+keywords:
+  - recurrence
+  - dynamical systems
+  - identifiability
+  - computational mechanics
+  - observer records
+abstract: >-
+  Exact event histories in a finite reversible ring separate prediction from
+  state and period identification. Twelve protocols are compared, including
+  two balanced one-bit sensors. Additional studies examine transients,
+  moving clocks and discrimination between wave laws.

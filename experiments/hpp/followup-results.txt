@@ -1,0 +1,45 @@
+A. All initial states. Ambiguous with the following extra data
+none 360
+edge flag 54
+previous map 54
+full one-step history, two prior maps 54
+wait until next visible change in updates [(1, 8982), (2, 171)]
+sampling stride, reference edges in interval, net changes, intervals hiding >=1 edge
+1 8982 8982 0
+2 17964 9126 8811
+3 26946 3834 9153
+4 35928 9126 9153
+B. Memory. Event starts with m readings through current event
+1 ambiguous states 8973 states with multiple possible next event maps 8973
+2 ambiguous states 3852 states with multiple possible next event maps 3744
+3 ambiguous states 108 states with multiple possible next event maps 72
+4 ambiguous states 36 states with multiple possible next event maps 0
+5 ambiguous states 36 states with multiple possible next event maps 0
+6 ambiguous states 36 states with multiple possible next event maps 0
+C. Clocks. One shared gas per initial state. 36 updates cover all gas periods and all scan periods.
+density speed, total, ticks per 100 resting ticks
+0.0 179784 100.0
+0.25 173664 96.595915
+0.5 167544 93.19183
+0.75 161424 89.787745
+1.0 155304 86.38366
+occupancy speed, total, ticks per 100 resting ticks
+0.0 171432 100.0
+0.25 162612 94.855103
+0.5 153792 89.710206
+0.75 144972 84.565309
+1.0 136152 79.420412
+D. Common signal field. speed, transverse, parallel, SR target per 100
+0 100.0 100.0 100.0
+0.25 96.824584 93.75 96.824584
+0.5 86.60254 75.0 86.60254
+0.75 66.143783 43.75 66.143783
+0.8 60.0 36.0 60.0
+0.95 31.22499 9.75 31.22499
+E. Check full partitions and detector delay
+One flag + change stream recovers identical full-record classes for all starts
+map states with uncertain global flag from current sample 4104
+one site states with uncertain global flag from current sample 9120
+all densities delay counts Counter({1: 256})
+pulse site delay counts Counter({'never': 120, 2: 68, 3: 60, 5: 8})
+adjacent site delay counts Counter({1: 256})
