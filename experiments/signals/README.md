@@ -1,0 +1,23 @@
+# Four ways to look for the rotor grid
+25 December 2026 • Follow-up to Rotor-Clock-Study
+
+## Reproduce
+Use Python 3.10+, NumPy and SciPy. Run size.py, signals.py, direct.py and hidden.py with Python from this folder. The original run.py, probes.py and summary.csv supply the shared rotor dynamics and calibration. Rebuilding summary.csv with run.py is optional. The scripts write the included CSVs. signals.py also prints the mixed-frequency estimates recorded in mixed.txt. No network access needed.
+
+## 1. Total size versus local scale
+size.py extends both boundaries of the original fixed-end chain by factors 1, 2, 4 and 8. It uses the original function with substitutions for the domain and output filenames only. L stays 16, and the drive is either zero or 1.1. For each drive, all 180 samples of center and width match exactly across the four boxes. This is a local measurement over a finite interval, not a claim about all late returns from boundaries. Previously varying L changed the local pinning strength K/L² and object width. That is a different experiment.
+
+## 2. Two clocks and a direction test
+Read direct.csv for direct moving-source measurements. A source and two virtual pickups co-move through an otherwise uniform rotor chain, using speeds and oscillator frequencies from the L=16 twist runs. The distance from the source to either pickup is set to 64 measured twist widths. This assumes the ruler scales like the twist. It is not a bound ruler. For the reversed run the speed sign changes while the frequency and width stay fixed. The dimensionless speed scale 0.60020 comes from a long-wave fit in signal.csv, not an invariant light speed.
+
+direct.py drives the chain at two or six times the measured oscillator frequency using a Gaussian envelope. The power centroid at each moving pickup gives the one-leg delay relative to the drive center. Values in direct.csv are in vibration periods. Right and left mixed times are right6 + left2 and left6 + right2. This constructs a trip from separately measured legs using translation symmetry and assuming an ideal immediate frequency-changing relay. No physical relay, self-contained apparatus, or independent one-way synchronization procedure was simulated. The underlying front velocities and pulse centroids need not coincide. Signed asymmetry is 200(R−L)/(R+L). Switching direction flips it. Using the same harmonic on both legs yields equal sums by construction.
+
+For clock B an ideal echo clock counts one cycle per same-harmonic round trip. Its rate relative to rest equals the vibration rate ratio times (rest sum of leg ticks)/(moving sum of leg ticks). At +0.36180 sites/update, the vibration rate is 0.79298. The echo rates are 0.78469 (2) and 0.67799 (6). The latter divided by 0.79298 is 0.85499. This dimensionless mismatch is observable without a lab clock given a resting calibration. Frequency selection uses the twist as a reference, so the echo is a distinct timing process, not an autonomous second oscillator.
+
+signals.py cross-checks via packet speeds on the same grid. Select k by solving the linearized moving-source resonance ω(k) − vk = h f, where f denotes angular frequency, and use the branch traveling away from the source in its frame. Propagate packets at two envelope widths and compute arrival delays from fitted centroid speeds. For +0.36180 the predicted asymmetry is 14.45% versus the direct 14.31%. Their difference is a systematic check, not a statistical confidence interval.
+
+## 3. Hidden durations
+hidden.py uses the original three-site periodic eight-angle control. In all 262,144 two-slice states, one site alone is read. Select the 229,376 entries where its angle changes. Assign to each the number of underlying updates since the previous visible change. Hide that number and group entries by their last m changed angles including the present one. A duration is resolved only if every matching entry gives exactly the same value. The nested partition stops splitting at 88 changes. Of 229,376 entries, 219,774 resolve and 9,602 remain ambiguous. Of 9,728 actual multi-update gaps, 8,320 resolve. Uniform weighting of event entries differs from weighting whole cycles. Silent orbits have no entries. Reconstruction assumes a known transition table, noiseless readings, and no missed changes. It does not distinguish the model from another model with identical records and a different time unit.
+
+## Scope
+The grid is detectable under these idealized rules. The tests do not imply our universe has a grid. A closed apparatus built from bound emitters, reflectors and detectors would be a stricter test. The hidden-duration result applies only to the small ring, not automatically to the extended chain.

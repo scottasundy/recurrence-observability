@@ -1,0 +1,18 @@
+Maximum clock-ratio shift between slab runs 1.3095546869124064e-10
+Worst over all tested directions, 3 speeds, axes and wave numbers
+rule      axis    biased         both4      cube      face    space4
+L                                                                   
+16    0.079094  0.221596  2.418344e-02  0.079098  0.079098  0.010499
+32    0.019744  0.255865  1.741596e-03  0.019745  0.019745  0.003085
+64    0.004931  0.264132  1.129961e-04  0.004932  0.004932  0.000839
+128   0.001233  0.266180  7.129609e-06  0.001233  0.001233  0.000230
+256   0.000308  0.266691  4.466635e-07  0.000308  0.000308  0.000059
+512   0.000077  0.266819  2.793312e-08  0.000077  0.000077  0.000015
+1024  0.000019  0.266851  1.746080e-09  0.000019  0.000019  0.000004
+axis first passing scale for 1e-3, 1e-6, 1e-9 256 none none
+biased first passing scale for 1e-3, 1e-6, 1e-9 none none none
+both4 first passing scale for 1e-3, 1e-6, 1e-9 64 256 none
+cube first passing scale for 1e-3, 1e-6, 1e-9 256 none none
+face first passing scale for 1e-3, 1e-6, 1e-9 256 none none
+space4 first passing scale for 1e-3, 1e-6, 1e-9 64 none none
+All numerical checks passed.
